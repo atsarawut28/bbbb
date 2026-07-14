@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ใบเสร็จรับเงิน | ร้านครัวบ้านสวน</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="container" style="max-width:480px; margin-top:30px;">
+  <div id="loading-msg">กำลังโหลด...</div>
+  <div id="not-found-msg" class="hidden">ไม่พบคำสั่งซื้อนี้</div>
+
+  <div id="receipt" class="ticket print-area hidden" style="padding:28px;">
+    <div style="text-align:center; margin-bottom:12px;">
+      <h2>ใบเสร็จรับเงิน</h2>
+      <p style="color:var(--ink-soft); margin:4px 0;">ร้านครัวบ้านสวน</p>
+      <span id="status-badge" class="badge"></span>
+    </div>
+    <hr class="dashed-divider" />
+    <p style="margin:4px 0;"><strong>เลขที่คำสั่งซื้อ:</strong> <span id="r-order-number"></span></p>
+    <p style="margin:4px 0;"><strong>ชื่อผู้สั่ง:</strong> <span id="r-customer-name"></span></p>
+    <p id="r-table-row" style="margin:4px 0;"><strong>โต๊ะ:</strong> <span id="r-table"></span></p>
+    <p style="margin:4px 0;"><strong>ชำระเงินโดย:</strong> <span id="r-payment"></span></p>
+    <p style="margin:4px 0;"><strong>เวลาสั่งซื้อ:</strong> <span id="r-created-at"></span></p>
+    <hr class="dashed-divider" />
+    <div id="r-items"></div>
+    <hr class="dashed-divider" />
+    <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.1rem;">
+      <span>ยอดรวม</span>
+      <span id="r-total"></span>
+    </div>
+    <p id="r-note-row" style="margin-top:12px; color:var(--ink-soft);"></p>
+    <p style="text-align:center; margin-top:16px; color:var(--ink-soft); font-size:0.85rem;">ขอบคุณที่ใช้บริการ 🙏</p>
+  </div>
+
+  <div id="actions" class="no-print hidden" style="display:flex; gap:12px; margin-top:16px; justify-content:center;">
+    <button class="btn btn-primary" onclick="window.print()">พิมพ์ใบเสร็จ</button>
+    <a href="index.html" class="btn btn-outline">สั่งอาหารเพิ่ม</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/order.js"></script>
+</body>
+</html>

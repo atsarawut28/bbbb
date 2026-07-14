@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ร้านครัวบ้านสวน | สั่งอาหารออนไลน์</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <h1>ร้านครัวบ้านสวน</h1>
+    <p>สั่งอาหารออนไลน์ — อร่อยทุกจาน ส่งตรงถึงโต๊ะคุณ</p>
+  </div>
+</header>
+
+<main class="container" style="margin-top: -36px; padding-bottom: 100px;">
+  <nav id="category-nav" class="ticket" style="display:flex; gap:8px; padding:14px; overflow-x:auto; margin-bottom:24px;"></nav>
+
+  <div id="loading-msg">กำลังโหลดเมนู...</div>
+  <div id="empty-msg" class="hidden" style="color: var(--ink-soft);">ยังไม่มีเมนูในหมวดนี้</div>
+  <div id="menu-grid" class="menu-grid"></div>
+</main>
+
+<button id="cart-fab" class="btn btn-primary floating-cart-btn hidden no-print"></button>
+
+<!-- Cart overlay -->
+<div id="cart-overlay" class="overlay hidden no-print">
+  <div class="overlay-panel ticket">
+    <h2>ตะกร้าของคุณ</h2>
+    <hr class="dashed-divider" />
+    <div id="cart-items"></div>
+    <hr class="dashed-divider" />
+    <div style="display:flex; justify-content:space-between; font-weight:700;">
+      <span>รวมทั้งหมด</span>
+      <span id="cart-total-text">0 บาท</span>
+    </div>
+    <button id="go-checkout-btn" class="btn btn-primary" style="width:100%; margin-top:16px;">ดำเนินการสั่งซื้อ</button>
+  </div>
+</div>
+
+<!-- Checkout overlay -->
+<div id="checkout-overlay" class="overlay hidden no-print">
+  <div class="overlay-panel ticket">
+    <h2>ข้อมูลการสั่งซื้อ</h2>
+    <hr class="dashed-divider" />
+    <form id="checkout-form" style="display:flex; flex-direction:column; gap:12px;">
+      <input class="input" required placeholder="ชื่อผู้สั่ง" id="f-name" />
+      <input class="input" placeholder="หมายเลขโต๊ะ (ถ้ามี)" id="f-table" />
+      <input class="input" placeholder="เบอร์โทรศัพท์" id="f-phone" />
+      <select class="input" id="f-payment">
+        <option value="cash">ชำระเงินสดที่ร้าน</option>
+        <option value="transfer">โอนเงิน / พร้อมเพย์</option>
+      </select>
+      <textarea class="input" placeholder="หมายเหตุเพิ่มเติม (ถ้ามี)" rows="2" id="f-note"></textarea>
+      <div style="display:flex; justify-content:space-between; font-weight:700;">
+        <span>ยอดชำระ</span>
+        <span id="checkout-total-text">0 บาท</span>
+      </div>
+      <button class="btn btn-primary" type="submit" id="submit-order-btn">ยืนยันการสั่งซื้อ</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
